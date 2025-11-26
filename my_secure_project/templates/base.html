@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Secure Project</title>
+    <!-- Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Header with navigation -->
+    <header class="bg-blue-600 text-white p-4">
+        <nav class="flex justify-between">
+            <a href="{% url 'home' %}" class="text-xl font-bold">Home</a>
+            <div>
+                <a href="{% url 'login' %}" class="mr-4">Login</a>
+                <a href="{% url 'register' %}" class="mr-4">Register</a>
+                <a href="{% url 'logout' %}" class="mr-4">Logout</a>
+                <!-- Link to the Secure page, only if the user is logged in -->
+                {% if user.is_authenticated %}
+                    <a href="{% url 'secure' %}" class="mr-4">Secure Page</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main content section -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white text-center p-4 mt-8">
+        <p>&copy; 2025 My Secure Project</p>
+    </footer>
+
+</body>
+</html>
